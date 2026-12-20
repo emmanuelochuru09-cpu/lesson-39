@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>My Delivery order</h2>
+
+    <p>Item: <span id="item"></span></p>
+    <p>Price: <span id="price"></span></p>
+    <p>Shop: <span id="shop"></span></p>
+    <p>Status: <span id="status"></span></p>
+
+    <button onclick="saveOrder()">Save Order</button>
+    <button onclick="startDelivery()">Start Delivery</button>
+    <script>
+        let order = {
+            item: "Shawama",
+            price: "2500",
+            shop: "Shawama Delight",
+            status: "Order received!"
+        };
+        let jsonText = JSON.stringify(order);
+
+        let loadedOrder = JSON.parse(jsonText);
+        document.getElementById("item").textContent = loadedOrder.item;
+        document.getElementById("price").textContent = loadedOrder.price;
+        document.getElementById("shop").textContent = loadedOrder.shop;
+
+        setTimeout(function() {
+            loadedOrder.status = "Order is being prepared!";
+            document.getElementById("status").innerHTML = loadedOrder.status;
+        }, 3000);
+
+        async function startDelivery() {
+            await delay(3000);
+            document.getElementById("status").innerHTML = "Out for delivery";
+            await delay(2000);
+            document.getElementById("status").innerHTML = "Delivered!";
+        }
+    </script>
+
+</body>
+
+</html>
